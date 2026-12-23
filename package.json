@@ -1,0 +1,1 @@
+{"name":"chungus-rush","private":true,"version":"2.0.0","type":"module","engines":{"node":">=24"},"scripts":{"start":"node server.mjs","test":"node --test tests/*.test.mjs"}}

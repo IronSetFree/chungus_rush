@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#020a20"><title>Chungus Rush | No. 25</title>
+<link rel="icon" href="art/mark.svg"><link rel="preload" as="image" href="art/rush.webp"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="trophy" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M7 2H25V5H31Q31 18 22 18Q21 21 18 22V26H24V30H8V26H14V22Q11 21 10 18Q1 18 1 5H7ZM7 8H4Q5 14 9 15ZM25 8L23 15Q27 14 28 8ZM16 5.6L14.2 9.5 10 10 13.1 13 12.4 17 16 15 19.6 17 18.9 13 22 10 17.8 9.5Z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M16 8Q19.5 12 16 16M19 4.5Q26 12 19 19.5"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3V9H3M21 9H15V3M3 15H9V21M15 21V15H21"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4H9V20H5ZM15 4H19V20H15Z"/></symbol>
+<symbol id="gamepad" viewBox="0 0 32 24"><path d="M10 4H22Q26 4 28 9L30 18Q30 23 25 21L20 16H12L7 21Q2 23 2 18L4 9Q6 4 10 4Z"/><path d="M7 10H13M10 7V13M21 11H21.3M24 8H24.3" stroke-width="2.7"/></symbol>
+<symbol id="stats" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 11H7.5V21H2ZM9.25 3H14.75V21H9.25ZM16.5 8H22V21H16.5Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3L21 12 5 21Z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L3 14H11L9 22L21 9H13L16 2Z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M10 1H14M12 8V13L16 15"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M3 4V10H9"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path stroke-width="3" d="M15 5L8 12L15 19"/></symbol>
+</defs></svg>
+<main id="app">
+<section id="menu" aria-label="Main menu">
+<div id="mural"></div><div id="embers"></div>
+<button id="record" data-do="scores" aria-label="View online leaderboard"><svg class="cup"><use href="#trophy"/></svg><span>PERSONAL BEST<b id="high">000000</b></span></button>
+<div class="menuStack">
+<h1><img src="art/title.svg" alt="Chungus Rush" draggable="false"></h1>
+<div class="actions">
+<button class="start" data-do="start"><span><svg><use href="#play"/></svg>START RUN</span></button>
+<div class="links"><button data-do="help"><svg class="pad"><use href="#gamepad"/></svg>How to play</button><i></i><button data-do="scores"><svg><use href="#stats"/></svg>Leaderboard</button></div>
+</div></div>
+</section>
+<section id="field" hidden aria-label="Football field">
+<canvas id="pitch" aria-label="Dodge the red defenders and reach the end zone"></canvas>
+<div id="hud">
+<div class="points"><small>SCORE</small><b id="points">000000</b><span><svg><use href="#trophy"/></svg> <span id="best">000000</span></span></div>
+<div id="clockBox"><svg><use href="#clock"/></svg><b id="time">35</b></div>
+<div id="drive"><div><span id="driveNo">Drive 1</span><span id="yards">100 YD</span></div><div class="ruler"><div id="distance"></div></div></div>
+<button id="boost" data-do="boost" aria-label="Activate rush"><svg><use href="#bolt"/></svg><span><b id="boostLabel">Rush ready</b><span class="gauge"><i id="meter"></i></span></span><kbd>Space</kbd></button>
+<div id="steer"><button aria-label="Steer left" data-dir="-1"><svg><use href="#left"/></svg></button><button aria-label="Steer right" data-dir="1"><svg style="transform:rotate(180deg)"><use href="#left"/></svg></button></div>
+<div id="call" aria-live="polite"></div></div>
+</section>
+<div class="utility">
+<button data-do="sound" id="audio" title="Mute (M)" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+<button data-do="fullscreen" id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+<button data-do="pause" id="stop" title="Pause (Esc)" aria-label="Pause" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<dialog id="pop" aria-labelledby="heading">
+<button id="close" class="square" data-do="close" aria-label="Close"><svg><use href="#x"/></svg></button>
+<div id="content"></div>
+</dialog>
+</main>
+<script src="engine.js"></script><script src="field.js"></script><script src="board.js"></script><script src="game.js"></script>
+</body>
+</html>
